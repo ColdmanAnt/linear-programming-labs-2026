@@ -1,0 +1,14 @@
+{
+  "node_balance_max_abs_error": 0.0,
+  "lower_bound_max_violation": -0.0,
+  "arc_capacity_max_excess": 0.0,
+  "shortage_max_excess": 0.0,
+  "integrality_max_distance": 0.0,
+  "objective_recomputed": 2722.0,
+  "objective_abs_error": 0.0,
+  "passed": true,
+  "lp_objective": 2722.0,
+  "milp_objective": 2722.0,
+  "branch_and_bound_nodes": 1,
+  "mip_gap": 0.0
+}

@@ -1,0 +1,201 @@
+{
+  "variant": 10,
+  "seed": 10128,
+  "generator_salt": 2,
+  "warehouses": [
+    {
+      "id": "W1",
+      "stock": 39
+    },
+    {
+      "id": "W2",
+      "stock": 40
+    },
+    {
+      "id": "W3",
+      "stock": 37
+    },
+    {
+      "id": "W4",
+      "stock": 29
+    }
+  ],
+  "stores": [
+    {
+      "id": "M1",
+      "demand": 35,
+      "shortage_penalty": 36
+    },
+    {
+      "id": "M2",
+      "demand": 20,
+      "shortage_penalty": 28
+    },
+    {
+      "id": "M3",
+      "demand": 35,
+      "shortage_penalty": 46
+    },
+    {
+      "id": "M4",
+      "demand": 35,
+      "shortage_penalty": 34
+    },
+    {
+      "id": "M5",
+      "demand": 25,
+      "shortage_penalty": 44
+    },
+    {
+      "id": "M6",
+      "demand": 20,
+      "shortage_penalty": 37
+    }
+  ],
+  "routes": [
+    {
+      "warehouse": "W1",
+      "store": "M1",
+      "unit_cost": 18,
+      "capacity": 19
+    },
+    {
+      "warehouse": "W1",
+      "store": "M2",
+      "unit_cost": 20,
+      "capacity": 19
+    },
+    {
+      "warehouse": "W1",
+      "store": "M3",
+      "unit_cost": 19,
+      "capacity": 11
+    },
+    {
+      "warehouse": "W1",
+      "store": "M4",
+      "unit_cost": 19,
+      "capacity": 18
+    },
+    {
+      "warehouse": "W1",
+      "store": "M5",
+      "unit_cost": 7,
+      "capacity": 16
+    },
+    {
+      "warehouse": "W1",
+      "store": "M6",
+      "unit_cost": 12,
+      "capacity": 15
+    },
+    {
+      "warehouse": "W2",
+      "store": "M1",
+      "unit_cost": 10,
+      "capacity": 15
+    },
+    {
+      "warehouse": "W2",
+      "store": "M2",
+      "unit_cost": 18,
+      "capacity": 15
+    },
+    {
+      "warehouse": "W2",
+      "store": "M3",
+      "unit_cost": 19,
+      "capacity": 17
+    },
+    {
+      "warehouse": "W2",
+      "store": "M4",
+      "unit_cost": 17,
+      "capacity": 9
+    },
+    {
+      "warehouse": "W2",
+      "store": "M5",
+      "unit_cost": 21,
+      "capacity": 9
+    },
+    {
+      "warehouse": "W2",
+      "store": "M6",
+      "unit_cost": 24,
+      "capacity": 21
+    },
+    {
+      "warehouse": "W3",
+      "store": "M1",
+      "unit_cost": 22,
+      "capacity": 18
+    },
+    {
+      "warehouse": "W3",
+      "store": "M2",
+      "unit_cost": 19,
+      "capacity": 8
+    },
+    {
+      "warehouse": "W3",
+      "store": "M3",
+      "unit_cost": 18,
+      "capacity": 8
+    },
+    {
+      "warehouse": "W3",
+      "store": "M4",
+      "unit_cost": 13,
+      "capacity": 12
+    },
+    {
+      "warehouse": "W3",
+      "store": "M5",
+      "unit_cost": 22,
+      "capacity": 16
+    },
+    {
+      "warehouse": "W3",
+      "store": "M6",
+      "unit_cost": 26,
+      "capacity": 9
+    },
+    {
+      "warehouse": "W4",
+      "store": "M1",
+      "unit_cost": 16,
+      "capacity": 22
+    },
+    {
+      "warehouse": "W4",
+      "store": "M2",
+      "unit_cost": 11,
+      "capacity": 16
+    },
+    {
+      "warehouse": "W4",
+      "store": "M3",
+      "unit_cost": 13,
+      "capacity": 18
+    },
+    {
+      "warehouse": "W4",
+      "store": "M4",
+      "unit_cost": 6,
+      "capacity": 20
+    },
+    {
+      "warehouse": "W4",
+      "store": "M5",
+      "unit_cost": 14,
+      "capacity": 18
+    },
+    {
+      "warehouse": "W4",
+      "store": "M6",
+      "unit_cost": 15,
+      "capacity": 9
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "infeasible",
+  "total_demand_crates": 170.0,
+  "total_supply_crates": 145.0,
+  "shortage_lower_bound_crates": 25.0
+}

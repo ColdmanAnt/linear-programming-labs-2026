@@ -1,0 +1,5 @@
+scenario,status,demand_crates,delivered_crates,shortage_crates,shipping_cost,shortage_cost,objective,change_from_base,monitored_route,route_capacity,route_flow,simplex_iterations
+base,optimal,170.0,145.0,25.0,1977.0,745.0,2722.0,0.0,W4–M4,20.0,20.0,17
+arc_failure,optimal,170.0,145.0,25.0,2110.0,754.0,2864.0,142.0,W4–M4,0.0,0.0,23
+demand_120,optimal,204.0,145.0,59.0,1964.0,1937.0,3901.0,1179.0,W4–M4,20.0,20.0,19
+arc_congestion,optimal,170.0,145.0,25.0,2036.0,733.0,2769.0,47.0,W4–M4,10.0,10.0,20

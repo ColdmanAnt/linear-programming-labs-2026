@@ -1,0 +1,9 @@
+scenario,method,node_balance_max_abs_error,lower_bound_max_violation,arc_capacity_max_excess,shortage_max_excess,objective_recomputed,objective_abs_error,passed
+base,highs,0.0,-0.0,0.0,0.0,2722.0,0.0,True
+base,greedy,0.0,-0.0,0.0,0.0,2920.0,0.0,True
+arc_failure,highs,0.0,-0.0,0.0,0.0,2864.0,0.0,True
+arc_failure,greedy,0.0,-0.0,0.0,0.0,2938.0,0.0,True
+demand_120,highs,0.0,-0.0,0.0,0.0,3901.0,0.0,True
+demand_120,greedy,0.0,-0.0,0.0,0.0,4074.0,0.0,True
+arc_congestion,highs,0.0,-0.0,0.0,0.0,2769.0,0.0,True
+arc_congestion,greedy,0.0,-0.0,0.0,0.0,2920.0,0.0,True

@@ -1,0 +1,13 @@
+{
+  "dual_arc_inequalities_max_excess": -0.0,
+  "nonnegative_multipliers_max_violation": -0.0,
+  "anchor_abs_error": 0.0,
+  "arc_complementarity_max_error": 0.0,
+  "capacity_complementarity_max_error": 0.0,
+  "objective_recomputed": 2722.0,
+  "objective_abs_error": 0.0,
+  "passed": true,
+  "primal_objective": 2722.0,
+  "dual_objective": 2722.0,
+  "absolute_duality_gap": 0.0
+}

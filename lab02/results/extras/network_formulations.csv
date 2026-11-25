@@ -1,0 +1,3 @@
+formulation,columns,rows,nonzero_coefficients,objective,simplex_iterations,median_solve_ms,repeats
+node_arc,34,11,68,2722.0,17,0.49479999870527536,7
+route_path,30,10,54,2722.0,18,0.24760000815149397,7
