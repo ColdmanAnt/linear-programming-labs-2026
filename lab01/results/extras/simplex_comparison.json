@@ -1,0 +1,37 @@
+{
+  "profit_cm": [
+    67,
+    74
+  ],
+  "matrix": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "rhs": [
+    4,
+    6,
+    7
+  ],
+  "own_x": [
+    1.0,
+    3.0
+  ],
+  "highs_x": [
+    1.0,
+    3.0
+  ],
+  "own_objective_cm": 289.0,
+  "highs_objective_cm": 289.0,
+  "own_pivots": 3,
+  "highs_simplex_iterations": 3
+}

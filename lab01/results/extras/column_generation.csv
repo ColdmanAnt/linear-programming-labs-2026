@@ -1,0 +1,5 @@
+iteration,real_columns,master_cm,artificial_demand,most_negative_reduced_cost_cm,columns_added
+0,67,773.125,0.0,-24.5,3
+1,70,366.25,0.0,-11.75,4
+2,74,191.6451612903226,0.0,-5.268817204301058,4
+3,78,102.0,0.0,0.0,0

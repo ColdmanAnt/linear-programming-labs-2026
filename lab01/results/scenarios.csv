@@ -1,0 +1,4 @@
+scenario,status,trim_cm,change_cm,dual_linear_forecast_cm,material_limit_cm,ordered_width_cm,active_patterns,simplex_iterations,solve_ms
+base,optimal,101.99999999999999,0.0,101.99999999999999,10669.0,9216.0,8,13,1.3407000078586861
+shortage,optimal,106.39999999999999,4.400000000000006,106.39999999999998,10180.6,9216.0,8,15,1.0311000078218058
+stress,infeasible,,,121.99999999999999,7829.5,9216.0,,11,1.109300006646663

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симплекс-метод на плоскости</title>
+<style>
+  :root { color-scheme: light; --ink:#193947; --muted:#4d646d; --line:#cadadb; --accent:#176a76; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f7f6; color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:1180px; margin:auto; padding:clamp(16px,4vw,48px); }
+  h1 { margin:0 0 4px; font-size:clamp(26px,4.5vw,44px); line-height:1.15; }
+  h2 { font-size:19px; margin:0 0 12px; }
+  p { margin:0 0 16px; }
+  .intro, .note { color:var(--muted); }
+  .layout { display:grid; grid-template-columns:minmax(235px,.78fr) minmax(340px,1.5fr); gap:18px; align-items:start; }
+  section, form { background:white; border:1px solid var(--line); border-radius:13px; padding:18px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
+  th, td { padding:7px 4px; text-align:center; border-bottom:1px solid #e5ebeb; }
+  th { font-weight:600; }
+  tr.active { background:#e8f4f2; font-weight:650; }
+  label { display:inline-block; font-weight:550; }
+  input[type=number] { width:65px; font:inherit; padding:5px; color:inherit; border:1px solid #a4bbbc;
+    border-radius:4px; background:#fcfdfd; }
+  button, select { font:inherit; border:1px solid #a4bbbc; border-radius:6px; background:white;
+    color:var(--ink); padding:5px 9px; cursor:pointer; }
+  button[type=submit] { background:var(--accent); border-color:var(--accent); color:white; }
+  button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:3px solid #cf733b; outline-offset:2px; }
+  .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  .coefficients { margin:10px 0; display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
+  .coefficients label { display:grid; gap:4px; }
+  canvas { width:100%; height:clamp(265px,43vw,430px); display:block; }
+  .chart-wrap { width:100%; }
+  .note { font-size:13px; }
+  #state { min-height:3em; margin-bottom:4px; font-weight:600; }
+  #trace { max-height:220px; overflow:auto; margin-top:10px; }
+  #error { color:#9c3426; margin-bottom:0; }
+  .sample { width:100%; display:grid; gap:4px; }
+  @media(max-width:700px) { .layout { grid-template-columns:1fr; } main { padding:16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Симплекс-метод на плоскости</h1>
+  <p class="intro">Введите коэффициенты задачи max cₓx + cᵧy. Считаем x, y ≥ 0 и правые части b ≥ 0.</p>
+  <div class="layout">
+    <form id="parameters" novalidate>
+      <h2>Коэффициенты</h2>
+      <label class="sample">Пример
+        <select id="preset">
+          <option value="cutting">Две схемы раскроя</option>
+          <option value="alternative">Оптимальный отрезок</option>
+          <option value="unbounded">Неограниченная цель</option>
+        </select>
+      </label>
+      <div class="coefficients">
+        <label>cₓ <input type="number" step="any" id="cost-x" required></label>
+        <label>cᵧ <input type="number" step="any" id="cost-y" required></label>
+      </div>
+      <table>
+        <thead><tr><th scope="col">aₓ</th><th scope="col">aᵧ</th><th scope="col">b</th><th scope="col">Строка</th></tr></thead>
+        <tbody id="limits"></tbody>
+      </table>
+      <div class="controls">
+        <button type="submit">Решить</button>
+        <button type="button" id="add">Добавить строку</button>
+      </div>
+      <p class="note">У каждой строки вид aₓx + aᵧy ≤ b. Метод начинает с точки (0, 0) и использует правило Бланда.</p>
+      <p id="error" role="alert"></p>
+    </form>
+    <section aria-labelledby="chart-title">
+      <h2 id="chart-title">Допустимая область и шаги</h2>
+      <div class="chart-wrap"><canvas id="plot" role="img" aria-label="Плоскость переменных и путь симплекс-метода"></canvas></div>
+      <p class="note">Заливка показывает допустимую область в окне. Тёмные точки отмечают посещённые вершины. Пунктир показывает линию уровня цели.</p>
+      <div class="controls">
+        <button type="button" id="previous">Назад</button>
+        <button type="button" id="next">Вперёд</button>
+        <label for="step">Шаг</label>
+        <input type="range" id="step" min="0" max="0" value="0">
+      </div>
+      <p id="state" aria-live="polite"></p>
+      <div id="trace">
+        <table>
+          <thead><tr><th>Шаг</th><th>x</th><th>y</th><th>Цель</th><th>Входит</th><th>Выходит</th></tr></thead>
+          <tbody id="vertices"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const EPS = 1e-9;
+const order = ["x", "y"];
+
+function simplex2d(cost, limits) {
+  const m = limits.length;
+  const rows = limits.map(([a, b, rhs], i) =>
+    [a, b, ...limits.map((_, j) => Number(i === j)), rhs]);
+  rows.push([-cost[0], -cost[1], ...limits.map(() => 0), 0]);
+  const basis = limits.map((_, i) => i + 2);
+  const trace = [];
+  for (let iteration = 0; iteration < 250; iteration += 1) {
+    const point = [0, 0];
+    basis.forEach((variable, i) => {
+      if (variable < 2) point[variable] = Math.max(0, rows[i].at(-1));
+    });
+    const record = {point, value: cost[0] * point[0] + cost[1] * point[1], enter: null, leave: null};
+    trace.push(record);
+    const enter = rows[m].slice(0, -1).findIndex(coefficient => coefficient < -EPS);
+    if (enter < 0) return {trace, status:"optimal"};
+    let pivot = -1;
+    let minimum = Infinity;
+    for (let i = 0; i < m; i += 1) {
+      if (rows[i][enter] <= EPS) continue;
+      const ratio = Math.max(0, rows[i].at(-1)) / rows[i][enter];
+      if (ratio < minimum - EPS || (Math.abs(ratio - minimum) <= EPS && basis[i] < basis[pivot])) {
+        minimum = ratio;
+        pivot = i;
+      }
+    }
+    record.enter = enter;
+    if (pivot < 0) return {trace, status:"unbounded"};
+    record.leave = basis[pivot];
+    const divisor = rows[pivot][enter];
+    const normalized = rows[pivot].map(value => value / divisor);
+    for (let i = 0; i <= m; i += 1) {
+      const scale = rows[i][enter];
+      rows[i] = i === pivot ? normalized : rows[i].map((value, j) => value - scale * normalized[j]);
+    }
+    basis[pivot] = enter;
+  }
+  return {trace, status:"iteration_limit"};
+}
+
+function intersect(first, second) {
+  const [a, b, c] = first;
+  const [d, e, f] = second;
+  const determinant = a * e - b * d;
+  if (Math.abs(determinant) < EPS) return null;
+  return [(c * e - b * f) / determinant, (a * f - c * d) / determinant];
+}
+
+function feasibleVertices(limits) {
+  const lines = [[-1, 0, 0], [0, -1, 0], ...limits];
+  const vertices = [];
+  lines.forEach((first, i) => {
+    lines.slice(i + 1).forEach(second => {
+      const point = intersect(first, second);
+      if (point && lines.every(([a, b, c]) => a * point[0] + b * point[1] <= c + 1e-7)) {
+        vertices.push(point);
+      }
+    });
+  });
+  return vertices;
+}
+
+function feasibleWindow(limits, x, y) {
+  let polygon = [[0, 0], [x, 0], [x, y], [0, y]];
+  for (const [a, b, rhs] of limits) {
+    const next = [];
+    const side = point => a * point[0] + b * point[1] - rhs;
+    polygon.forEach((end, i) => {
+      const start = polygon.at(i - 1);
+      const a0 = side(start), a1 = side(end);
+      if ((a0 <= EPS) !== (a1 <= EPS)) {
+        const ratio = a0 / (a0 - a1);
+        next.push(start.map((coordinate, j) => coordinate + ratio * (end[j] - coordinate)));
+      }
+      if (a1 <= EPS) next.push(end);
+    });
+    polygon = next;
+  }
+  return polygon;
+}
+
+function lineWindow(line, x, y) {
+  const possible = [[1,0,0], [1,0,x], [0,1,0], [0,1,y]];
+  return possible.map(edge => intersect(line, edge))
+    .filter(p => p && p[0] >= -EPS && p[0] <= x + EPS && p[1] >= -EPS && p[1] <= y + EPS)
+    .filter((p, index, list) =>
+      index === list.findIndex(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-7));
+}
+
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat("ru", {maximumFractionDigits: 4});
+const fmt = x => number.format(Math.abs(x) < EPS ? 0 : x);
+const name = index => index === null ? "—" : order[index] ?? ("s" + (index - 1));
+const presets = {
+  cutting: {cost: [67, 74], limits: [[1,1,4], [2,1,6], [1,2,7]]},
+  alternative: {cost: [1, 1], limits: [[1,1,4]]},
+  unbounded: {cost: [1, 1], limits: [[-1,1,2], [1,-1,3]]},
+};
+let current;
+
+function draw() {
+  const {limits, cost, result} = current;
+  const canvas = byId("plot");
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (w < 100 || h < 100) return;
+  const pixelRatio = Math.min(2, devicePixelRatio || 1);
+  canvas.width = w * pixelRatio;
+  canvas.height = h * pixelRatio;
+  const context = canvas.getContext("2d");
+  context.scale(pixelRatio, pixelRatio);
+  const margin = {left:56, right:24, top:18, bottom:31};
+  const pts = [...feasibleVertices(limits), ...result.trace.map(step => step.point)];
+  const upper = [0, 1].map(i => 1.16 * Math.max(1, ...pts.map(p => p[i])));
+  if (result.status === "unbounded") {
+    upper[0] = Math.max(5, upper[0]);
+    upper[1] = Math.max(5, upper[1]);
+  }
+  const [xMax, yMax] = upper;
+  const transform = p => [margin.left + p[0] / xMax * (w - margin.left - margin.right),
+    h - margin.bottom - p[1] / yMax * (h - margin.top - margin.bottom)];
+  function path(points, color, width, fill, dash=[]) {
+    if (!points.length) return;
+    context.beginPath();
+    context.moveTo(...transform(points[0]));
+    points.slice(1).forEach(point => context.lineTo(...transform(point)));
+    if (fill) {
+      context.closePath();
+      context.fillStyle = fill;
+      context.fill();
+    }
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.setLineDash(dash);
+    context.stroke();
+    context.setLineDash([]);
+  }
+  function dot(point, radius, color) {
+    context.beginPath();
+    context.arc(...transform(point), radius, 0, 2 * Math.PI);
+    context.fillStyle = color;
+    context.fill();
+  }
+  context.font = "12px system-ui";
+  for (let i = 0; i <= 4; i += 1) {
+    const x = i * xMax / 4, y = i * yMax / 4;
+    path([[x, 0], [x, yMax]], "#dde7e7", 1);
+    path([[0, y], [xMax, y]], "#dde7e7", 1);
+    context.fillStyle = "#49616a";
+    context.textAlign = "center";
+    context.fillText(fmt(x), transform([x, 0])[0], h - 13);
+    context.textAlign = "right";
+    context.fillText(fmt(y), margin.left - 7, transform([0, y])[1] + 4);
+  }
+  path(feasibleWindow(limits, xMax, yMax), "#268a8d", 1.5, "rgba(76,166,150,.24)");
+  limits.forEach(limit => path(lineWindow(limit, xMax, yMax), "#809ca0", 1));
+  path([[0, yMax], [0, 0], [xMax, 0]], "#48636d", 1.5);
+  const active = Number(byId("step").value);
+  const record = result.trace[active];
+  path(lineWindow([...cost, record.value], xMax, yMax), "#aa622f", 2, null, [5,4]);
+  path(result.trace.slice(0, active + 1).map(step => step.point), "#174e61", 3);
+  result.trace.slice(0, active).forEach(step => dot(step.point, 3.5, "#174e61"));
+  dot(record.point, 6, "#174e61");
+  context.fillStyle = "#174e61";
+  context.textAlign = "left";
+  context.fillText("y", margin.left + 7, margin.top - 3);
+  context.fillText("x", w - margin.right + 8, h - margin.bottom + 1);
+}
+
+function addRow(values = [1, 1, 5]) {
+  const tbody = byId("limits");
+  if (tbody.rows.length >= 6) return;
+  const row = document.createElement("tr");
+  values.forEach((value, column) => {
+    const cell = row.insertCell();
+    const input = document.createElement("input");
+    input.type = "number";
+    input.required = true;
+    input.step = "any";
+    input.value = value;
+    input.setAttribute("aria-label", ["Коэффициент x", "Коэффициент y", "Правая часть"][column] +
+      " в строке " + (tbody.rows.length + 1));
+    cell.append(input);
+  });
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "−";
+  remove.setAttribute("aria-label", "Удалить строку");
+  remove.addEventListener("click", () => { row.remove(); updateButtons(); });
+  row.insertCell().append(remove);
+  tbody.append(row);
+  updateButtons();
+}
+
+function updateButtons() {
+  const rows = byId("limits").rows;
+  byId("add").disabled = rows.length >= 6;
+  for (const row of rows) row.querySelector("button").disabled = rows.length <= 1;
+}
+
+function showStep() {
+  const {trace, status} = current.result;
+  const active = Number(byId("step").value);
+  const record = trace[active];
+  byId("previous").disabled = active <= 0;
+  byId("next").disabled = active >= trace.length - 1;
+  const ending = {
+    optimal:"Достигнут оптимум.",
+    unbounded:"Цель не ограничена сверху.",
+    iteration_limit:"Достигнут лимит шагов.",
+  };
+  byId("state").textContent = "Шаг " + active + " из " + (trace.length - 1) + " · (" +
+    record.point.map(fmt).join("; ") + ") · цель " + fmt(record.value) + ". " +
+    (active === trace.length - 1 ? ending[status] : "");
+  Array.from(byId("vertices").rows).forEach((row, i) => row.classList.toggle("active", i === active));
+  draw();
+}
+
+function recalculate() {
+  const toNumber = input => input.value === "" ? NaN : input.valueAsNumber;
+  const cost = [toNumber(byId("cost-x")), toNumber(byId("cost-y"))];
+  const limits = Array.from(byId("limits").rows, row =>
+    Array.from(row.querySelectorAll("input"), toNumber));
+  const valid = [...cost, ...limits.flat()].every(x => Number.isFinite(x) && Math.abs(x) <= 10000);
+  if (!valid || limits.some(row => row[2] < 0)) {
+    byId("error").textContent = "Введите числа от −10 000 до 10 000 и неотрицательные правые части.";
+    return;
+  }
+  byId("error").textContent = "";
+  const result = simplex2d(cost, limits);
+  current = {cost, limits, result};
+  const vertices = byId("vertices");
+  vertices.replaceChildren();
+  result.trace.forEach((record, index) => {
+    const row = vertices.insertRow();
+    [index, ...record.point.map(fmt), fmt(record.value), name(record.enter), name(record.leave)]
+      .forEach(value => { row.insertCell().textContent = value; });
+  });
+  byId("step").max = result.trace.length - 1;
+  byId("step").value = 0;
+  showStep();
+}
+
+function loadPreset() {
+  const preset = presets[byId("preset").value];
+  byId("cost-x").value = preset.cost[0];
+  byId("cost-y").value = preset.cost[1];
+  byId("limits").replaceChildren();
+  preset.limits.forEach(addRow);
+  recalculate();
+}
+
+byId("parameters").addEventListener("submit", event => { event.preventDefault(); recalculate(); });
+byId("preset").addEventListener("change", loadPreset);
+byId("add").addEventListener("click", () => addRow());
+byId("step").addEventListener("input", showStep);
+byId("previous").addEventListener("click", () => { byId("step").stepDown(); showStep(); });
+byId("next").addEventListener("click", () => { byId("step").stepUp(); showStep(); });
+window.addEventListener("resize", draw);
+loadPreset();
+</script>
+</body>
+</html>

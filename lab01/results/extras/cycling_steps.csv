@@ -1,0 +1,16 @@
+rule,iteration,basis,point,objective,enter,leave,step,status
+dantzig,0,s1 s2 s3,0 0 0 0,0,x1,s1,0,pivot
+dantzig,1,x1 s2 s3,0 0 0 0,0,x2,s2,0,pivot
+dantzig,2,x1 x2 s3,0 0 0 0,0,x3,x1,0,pivot
+dantzig,3,x3 x2 s3,0 0 0 0,0,x4,x2,0,pivot
+dantzig,4,x3 x4 s3,0 0 0 0,0,s1,x3,0,pivot
+dantzig,5,s1 x4 s3,0 0 0 0,0,s2,x4,0,pivot
+dantzig,6,s1 s2 s3,0 0 0 0,0,,,,cycle
+bland,0,s1 s2 s3,0 0 0 0,0,x1,s1,0,pivot
+bland,1,x1 s2 s3,0 0 0 0,0,x2,s2,0,pivot
+bland,2,x1 x2 s3,0 0 0 0,0,x3,x1,0,pivot
+bland,3,x3 x2 s3,0 0 0 0,0,x4,x2,0,pivot
+bland,4,x3 x4 s3,0 0 0 0,0,s1,x3,0,pivot
+bland,5,s1 x4 s3,0 0 0 0,0,x1,x4,0,pivot
+bland,6,s1 x1 s3,0 0 0 0,0,x3,s3,1,pivot
+bland,7,s1 x1 x3,1 0 1 0,1,,,,optimal

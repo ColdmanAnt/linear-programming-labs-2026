@@ -1,0 +1,13 @@
+{
+  "nonnegative_max_violation": -0.0,
+  "exact_order_max_error": 0.0,
+  "stock_max_excess": 3.552713678800501e-15,
+  "pattern_max_width_excess": 0.0,
+  "objective_recomputed": 102.0,
+  "objective_abs_error": 0.0,
+  "passed": true,
+  "full_model_columns": 325,
+  "generated_model_columns": 78,
+  "full_model_objective_cm": 101.99999999999999,
+  "generated_model_objective_cm": 102.0
+}

@@ -1,0 +1,53 @@
+{
+  "variant": 10,
+  "seed": 10128,
+  "stocks": [
+    {
+      "id": "L1",
+      "width_cm": 98,
+      "available": 26
+    },
+    {
+      "id": "L2",
+      "width_cm": 111,
+      "available": 22
+    },
+    {
+      "id": "L3",
+      "width_cm": 132,
+      "available": 21
+    },
+    {
+      "id": "L4",
+      "width_cm": 153,
+      "available": 19
+    }
+  ],
+  "orders": [
+    {
+      "id": "P1",
+      "width_cm": 20,
+      "demand": 63
+    },
+    {
+      "id": "P2",
+      "width_cm": 27,
+      "demand": 51
+    },
+    {
+      "id": "P3",
+      "width_cm": 34,
+      "demand": 51
+    },
+    {
+      "id": "P4",
+      "width_cm": 43,
+      "demand": 50
+    },
+    {
+      "id": "P5",
+      "width_cm": 55,
+      "demand": 49
+    }
+  ]
+}

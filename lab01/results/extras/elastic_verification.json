@@ -1,0 +1,10 @@
+{
+  "nonnegative_max_violation": -0.0,
+  "exact_order_max_error": 4.263256414560601e-14,
+  "stock_max_excess": 1.4210854715202004e-14,
+  "pattern_max_width_excess": 0.0,
+  "objective_recomputed": 1495.0312500000016,
+  "objective_abs_error": 0.0,
+  "passed": true,
+  "width_deficit_lower_bound_cm": 1386.5
+}
