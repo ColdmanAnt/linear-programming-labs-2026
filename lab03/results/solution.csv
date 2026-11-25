@@ -1,0 +1,181 @@
+scenario,method,sku,activation,category_ids,capacity_per_week,assigned_per_week,fractional
+base,milp,SKU01,0.0,C1 C4 C6,17.0,0.0,False
+base,milp,SKU02,1.0,C1 C2 C3,24.0,23.0,False
+base,milp,SKU03,0.0,C3 C6,10.0,0.0,False
+base,milp,SKU04,0.0,C4,12.0,0.0,False
+base,milp,SKU05,0.0,C5,10.0,0.0,False
+base,milp,SKU06,1.0,C1 C6,24.0,24.0,False
+base,milp,SKU07,0.0,C1 C2,18.0,0.0,False
+base,milp,SKU08,1.0,C1 C2,20.0,20.0,False
+base,milp,SKU09,0.0,C3 C6,14.0,0.0,False
+base,milp,SKU10,0.0,C4,9.0,0.0,False
+base,milp,SKU11,0.0,C3 C5,12.0,0.0,False
+base,milp,SKU12,0.0,C1 C6,12.0,0.0,False
+base,milp,SKU13,1.0,C1 C5,18.0,18.0,False
+base,milp,SKU14,0.0,C2 C6,22.0,0.0,False
+base,milp,SKU15,1.0,C2 C3 C5,18.0,17.0,False
+base,milp,SKU16,1.0,C1 C4,23.0,21.0,False
+base,milp,SKU17,0.0,C5,14.0,0.0,False
+base,milp,SKU18,0.0,C2 C6,15.0,0.0,False
+base,milp,SKU19,1.0,C1 C4,22.0,22.0,False
+base,milp,SKU20,0.0,C2 C3,17.0,0.0,False
+base,lp,SKU01,-0.0,C1 C4 C6,17.0,0.0,False
+base,lp,SKU02,1.0,C1 C2 C3,24.0,24.0,False
+base,lp,SKU03,-0.0,C3 C6,10.0,0.0,False
+base,lp,SKU04,-0.0,C4,12.0,0.0,False
+base,lp,SKU05,-0.0,C5,10.0,0.0,False
+base,lp,SKU06,1.0,C1 C6,24.0,24.0,False
+base,lp,SKU07,-0.0,C1 C2,18.0,0.0,False
+base,lp,SKU08,0.2,C1 C2,20.0,4.0,True
+base,lp,SKU09,-0.0,C3 C6,14.0,0.0,False
+base,lp,SKU10,-0.0,C4,9.0,0.0,False
+base,lp,SKU11,-0.0,C3 C5,12.0,0.0,False
+base,lp,SKU12,-0.0,C1 C6,12.0,0.0,False
+base,lp,SKU13,1.0,C1 C5,18.0,18.0,False
+base,lp,SKU14,1.0,C2 C6,22.0,22.0,False
+base,lp,SKU15,0.4444444444444444,C2 C3 C5,18.0,8.0,True
+base,lp,SKU16,1.0,C1 C4,23.0,23.0,False
+base,lp,SKU17,-0.0,C5,14.0,0.0,False
+base,lp,SKU18,-0.0,C2 C6,15.0,0.0,False
+base,lp,SKU19,1.0,C1 C4,22.0,22.0,False
+base,lp,SKU20,-0.0,C2 C3,17.0,0.0,False
+base,greedy,SKU01,0.0,C1 C4 C6,17.0,0.0,False
+base,greedy,SKU02,1.0,C1 C2 C3,24.0,24.0,False
+base,greedy,SKU03,0.0,C3 C6,10.0,0.0,False
+base,greedy,SKU04,0.0,C4,12.0,0.0,False
+base,greedy,SKU05,0.0,C5,10.0,0.0,False
+base,greedy,SKU06,1.0,C1 C6,24.0,24.0,False
+base,greedy,SKU07,0.0,C1 C2,18.0,0.0,False
+base,greedy,SKU08,0.0,C1 C2,20.0,0.0,False
+base,greedy,SKU09,0.0,C3 C6,14.0,0.0,False
+base,greedy,SKU10,0.0,C4,9.0,0.0,False
+base,greedy,SKU11,0.0,C3 C5,12.0,0.0,False
+base,greedy,SKU12,0.0,C1 C6,12.0,0.0,False
+base,greedy,SKU13,1.0,C1 C5,18.0,18.0,False
+base,greedy,SKU14,1.0,C2 C6,22.0,22.0,False
+base,greedy,SKU15,1.0,C2 C3 C5,18.0,18.0,False
+base,greedy,SKU16,1.0,C1 C4,23.0,23.0,False
+base,greedy,SKU17,0.0,C5,14.0,0.0,False
+base,greedy,SKU18,0.0,C2 C6,15.0,0.0,False
+base,greedy,SKU19,1.0,C1 C4,22.0,16.0,False
+base,greedy,SKU20,0.0,C2 C3,17.0,0.0,False
+shortage,milp,SKU01,-0.0,C1 C4 C6,17.0,0.0,False
+shortage,milp,SKU02,1.0,C1 C2 C3,24.0,24.0,False
+shortage,milp,SKU03,-0.0,C3 C6,10.0,0.0,False
+shortage,milp,SKU04,-0.0,C4,12.0,0.0,False
+shortage,milp,SKU05,-0.0,C5,10.0,0.0,False
+shortage,milp,SKU06,1.0,C1 C6,24.0,24.0,False
+shortage,milp,SKU07,-0.0,C1 C2,18.0,0.0,False
+shortage,milp,SKU08,1.0,C1 C2,20.0,11.0,False
+shortage,milp,SKU09,-0.0,C3 C6,14.0,0.0,False
+shortage,milp,SKU10,-0.0,C4,9.0,0.0,False
+shortage,milp,SKU11,-0.0,C3 C5,12.0,0.0,False
+shortage,milp,SKU12,-0.0,C1 C6,12.0,0.0,False
+shortage,milp,SKU13,1.0,C1 C5,18.0,18.0,False
+shortage,milp,SKU14,1.0,C2 C6,22.0,22.0,False
+shortage,milp,SKU15,1.0,C2 C3 C5,18.0,14.0,False
+shortage,milp,SKU16,1.0,C1 C4,23.0,23.0,False
+shortage,milp,SKU17,-0.0,C5,14.0,0.0,False
+shortage,milp,SKU18,-0.0,C2 C6,15.0,0.0,False
+shortage,milp,SKU19,1.0,C1 C4,22.0,22.0,False
+shortage,milp,SKU20,-0.0,C2 C3,17.0,0.0,False
+shortage,lp,SKU01,-0.0,C1 C4 C6,17.0,0.0,False
+shortage,lp,SKU02,1.0,C1 C2 C3,24.0,24.0,False
+shortage,lp,SKU03,-0.0,C3 C6,10.0,0.0,False
+shortage,lp,SKU04,-0.0,C4,12.0,0.0,False
+shortage,lp,SKU05,-0.0,C5,10.0,0.0,False
+shortage,lp,SKU06,1.0,C1 C6,24.0,24.0,False
+shortage,lp,SKU07,-0.0,C1 C2,18.0,0.0,False
+shortage,lp,SKU08,0.55,C1 C2,20.0,11.0,True
+shortage,lp,SKU09,-0.0,C3 C6,14.0,0.0,False
+shortage,lp,SKU10,-0.0,C4,9.0,0.0,False
+shortage,lp,SKU11,-0.0,C3 C5,12.0,0.0,False
+shortage,lp,SKU12,-0.0,C1 C6,12.0,0.0,False
+shortage,lp,SKU13,1.0,C1 C5,18.0,18.0,False
+shortage,lp,SKU14,1.0,C2 C6,22.0,22.0,False
+shortage,lp,SKU15,0.7777777777777778,C2 C3 C5,18.0,14.0,True
+shortage,lp,SKU16,1.0,C1 C4,23.0,23.0,False
+shortage,lp,SKU17,-0.0,C5,14.0,0.0,False
+shortage,lp,SKU18,-0.0,C2 C6,15.0,0.0,False
+shortage,lp,SKU19,1.0,C1 C4,22.0,22.0,False
+shortage,lp,SKU20,-0.0,C2 C3,17.0,0.0,False
+shortage,greedy,SKU01,0.0,C1 C4 C6,17.0,0.0,False
+shortage,greedy,SKU02,1.0,C1 C2 C3,24.0,24.0,False
+shortage,greedy,SKU03,0.0,C3 C6,10.0,0.0,False
+shortage,greedy,SKU04,0.0,C4,12.0,0.0,False
+shortage,greedy,SKU05,0.0,C5,10.0,0.0,False
+shortage,greedy,SKU06,1.0,C1 C6,24.0,24.0,False
+shortage,greedy,SKU07,0.0,C1 C2,18.0,0.0,False
+shortage,greedy,SKU08,1.0,C1 C2,20.0,20.0,False
+shortage,greedy,SKU09,0.0,C3 C6,14.0,0.0,False
+shortage,greedy,SKU10,0.0,C4,9.0,0.0,False
+shortage,greedy,SKU11,0.0,C3 C5,12.0,0.0,False
+shortage,greedy,SKU12,0.0,C1 C6,12.0,0.0,False
+shortage,greedy,SKU13,1.0,C1 C5,18.0,18.0,False
+shortage,greedy,SKU14,1.0,C2 C6,22.0,14.0,False
+shortage,greedy,SKU15,1.0,C2 C3 C5,18.0,18.0,False
+shortage,greedy,SKU16,1.0,C1 C4,23.0,23.0,False
+shortage,greedy,SKU17,0.0,C5,14.0,0.0,False
+shortage,greedy,SKU18,0.0,C2 C6,15.0,0.0,False
+shortage,greedy,SKU19,1.0,C1 C4,22.0,17.0,False
+shortage,greedy,SKU20,0.0,C2 C3,17.0,0.0,False
+stress,milp,SKU01,1.0,C1 C4 C6,14.0,14.0,False
+stress,milp,SKU02,1.0,C1 C2 C3,20.0,20.0,False
+stress,milp,SKU03,0.0,C3 C6,8.0,0.0,False
+stress,milp,SKU04,0.0,C4,10.0,0.0,False
+stress,milp,SKU05,0.0,C5,8.0,0.0,False
+stress,milp,SKU06,1.0,C1 C6,20.0,20.0,False
+stress,milp,SKU07,1.0,C1 C2,15.0,15.0,False
+stress,milp,SKU08,1.0,C1 C2,17.0,17.0,False
+stress,milp,SKU09,0.0,C3 C6,11.0,0.0,False
+stress,milp,SKU10,0.0,C4,7.0,0.0,False
+stress,milp,SKU11,0.0,C3 C5,10.0,0.0,False
+stress,milp,SKU12,0.0,C1 C6,10.0,0.0,False
+stress,milp,SKU13,1.0,C1 C5,15.0,15.0,False
+stress,milp,SKU14,1.0,C2 C6,18.0,18.0,False
+stress,milp,SKU15,1.0,C2 C3 C5,15.0,15.0,False
+stress,milp,SKU16,1.0,C1 C4,19.0,19.0,False
+stress,milp,SKU17,1.0,C5,11.0,11.0,False
+stress,milp,SKU18,0.0,C2 C6,12.0,0.0,False
+stress,milp,SKU19,1.0,C1 C4,18.0,18.0,False
+stress,milp,SKU20,1.0,C2 C3,14.0,14.0,False
+stress,lp,SKU01,1.0,C1 C4 C6,14.0,14.0,False
+stress,lp,SKU02,1.0,C1 C2 C3,20.0,20.0,False
+stress,lp,SKU03,-0.0,C3 C6,8.0,0.0,False
+stress,lp,SKU04,-0.0,C4,10.0,0.0,False
+stress,lp,SKU05,-0.0,C5,8.0,0.0,False
+stress,lp,SKU06,1.0,C1 C6,20.0,20.0,False
+stress,lp,SKU07,1.0,C1 C2,15.0,15.0,False
+stress,lp,SKU08,1.0,C1 C2,17.0,17.0,False
+stress,lp,SKU09,-0.0,C3 C6,11.0,0.0,False
+stress,lp,SKU10,-0.0,C4,7.0,0.0,False
+stress,lp,SKU11,-0.0,C3 C5,10.0,0.0,False
+stress,lp,SKU12,-0.0,C1 C6,10.0,0.0,False
+stress,lp,SKU13,1.0,C1 C5,15.0,15.0,False
+stress,lp,SKU14,1.0,C2 C6,18.0,18.0,False
+stress,lp,SKU15,1.0,C2 C3 C5,15.0,15.0,False
+stress,lp,SKU16,1.0,C1 C4,19.0,19.0,False
+stress,lp,SKU17,0.2727272727272727,C5,11.0,3.0,True
+stress,lp,SKU18,0.6666666666666666,C2 C6,12.0,8.0,True
+stress,lp,SKU19,1.0,C1 C4,18.0,18.0,False
+stress,lp,SKU20,1.0,C2 C3,14.0,14.0,False
+stress,greedy,SKU01,1.0,C1 C4 C6,14.0,14.0,False
+stress,greedy,SKU02,1.0,C1 C2 C3,20.0,20.0,False
+stress,greedy,SKU03,0.0,C3 C6,8.0,0.0,False
+stress,greedy,SKU04,0.0,C4,10.0,0.0,False
+stress,greedy,SKU05,0.0,C5,8.0,0.0,False
+stress,greedy,SKU06,1.0,C1 C6,20.0,20.0,False
+stress,greedy,SKU07,1.0,C1 C2,15.0,15.0,False
+stress,greedy,SKU08,1.0,C1 C2,17.0,17.0,False
+stress,greedy,SKU09,0.0,C3 C6,11.0,0.0,False
+stress,greedy,SKU10,0.0,C4,7.0,0.0,False
+stress,greedy,SKU11,0.0,C3 C5,10.0,0.0,False
+stress,greedy,SKU12,0.0,C1 C6,10.0,0.0,False
+stress,greedy,SKU13,1.0,C1 C5,15.0,15.0,False
+stress,greedy,SKU14,1.0,C2 C6,18.0,18.0,False
+stress,greedy,SKU15,1.0,C2 C3 C5,15.0,15.0,False
+stress,greedy,SKU16,1.0,C1 C4,19.0,19.0,False
+stress,greedy,SKU17,1.0,C5,11.0,11.0,False
+stress,greedy,SKU18,0.0,C2 C6,12.0,0.0,False
+stress,greedy,SKU19,1.0,C1 C4,18.0,18.0,False
+stress,greedy,SKU20,1.0,C2 C3,14.0,14.0,False

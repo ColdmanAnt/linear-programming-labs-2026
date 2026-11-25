@@ -1,0 +1,4 @@
+scenario,status,lp_status,demand_per_week,available_per_week,lp_bound,milp_skus,integrality_gap_percent,milp_dual_bound,mip_gap_percent,milp_nodes,mip_ms,lp_fractional_skus,selected
+base,optimal,optimal,145.0,331.0,6.644444444444445,7,5.079365079365072,7.0,0.0,1,8.675599994603544,2,SKU02 SKU06 SKU08 SKU13 SKU15 SKU16 SKU19
+shortage,optimal,optimal,158.0,331.0,7.3277777777777775,8,8.402777777777782,8.0,0.0,1,8.307900003273971,2,SKU02 SKU06 SKU08 SKU13 SKU14 SKU15 SKU16 SKU19
+stress,optimal,optimal,196.0,272.0,11.93939393939394,12,0.5050505050505083,12.0,0.0,1,8.810200000880286,2,SKU01 SKU02 SKU06 SKU07 SKU08 SKU13 SKU14 SKU15 SKU16 SKU17 SKU19 SKU20

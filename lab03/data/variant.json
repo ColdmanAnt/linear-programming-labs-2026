@@ -1,0 +1,198 @@
+{
+  "variant": 10,
+  "seed": 10128,
+  "generator_salt": 3,
+  "categories": [
+    {
+      "id": "C1",
+      "name": "Быстрый завтрак",
+      "demand": 27
+    },
+    {
+      "id": "C2",
+      "name": "Сытный перекус",
+      "demand": 24
+    },
+    {
+      "id": "C3",
+      "name": "В дорогу",
+      "demand": 23
+    },
+    {
+      "id": "C4",
+      "name": "Детский перекус",
+      "demand": 21
+    },
+    {
+      "id": "C5",
+      "name": "К чаю",
+      "demand": 26
+    },
+    {
+      "id": "C6",
+      "name": "С пониженным сахаром",
+      "demand": 24
+    }
+  ],
+  "products": [
+    {
+      "id": "SKU01",
+      "capacity": 17,
+      "categories": [
+        "C1",
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU02",
+      "capacity": 24,
+      "categories": [
+        "C1",
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "SKU03",
+      "capacity": 10,
+      "categories": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU04",
+      "capacity": 12,
+      "categories": [
+        "C4"
+      ]
+    },
+    {
+      "id": "SKU05",
+      "capacity": 10,
+      "categories": [
+        "C5"
+      ]
+    },
+    {
+      "id": "SKU06",
+      "capacity": 24,
+      "categories": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU07",
+      "capacity": 18,
+      "categories": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "SKU08",
+      "capacity": 20,
+      "categories": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "SKU09",
+      "capacity": 14,
+      "categories": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU10",
+      "capacity": 9,
+      "categories": [
+        "C4"
+      ]
+    },
+    {
+      "id": "SKU11",
+      "capacity": 12,
+      "categories": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "SKU12",
+      "capacity": 12,
+      "categories": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU13",
+      "capacity": 18,
+      "categories": [
+        "C1",
+        "C5"
+      ]
+    },
+    {
+      "id": "SKU14",
+      "capacity": 22,
+      "categories": [
+        "C2",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU15",
+      "capacity": 18,
+      "categories": [
+        "C2",
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "SKU16",
+      "capacity": 23,
+      "categories": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "SKU17",
+      "capacity": 14,
+      "categories": [
+        "C5"
+      ]
+    },
+    {
+      "id": "SKU18",
+      "capacity": 15,
+      "categories": [
+        "C2",
+        "C6"
+      ]
+    },
+    {
+      "id": "SKU19",
+      "capacity": 22,
+      "categories": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "SKU20",
+      "capacity": 17,
+      "categories": [
+        "C2",
+        "C3"
+      ]
+    }
+  ]
+}

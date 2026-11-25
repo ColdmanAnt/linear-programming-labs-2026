@@ -1,0 +1,10 @@
+scenario,method,binary_bounds_max_violation,nonnegative_flow_max_violation,category_balance_max_error,incompatible_allocation_max,sku_capacity_max_excess,per_category_shipments_max_excess,activation_big_m_max_excess,shortfall_max_excess,hard_demand_max_shortfall,integrality_max_distance,objective_recomputed,objective_abs_error,passed
+base,milp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,0.0,True
+base,lp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,6.644444444444444,8.881784197001252e-16,True
+base,greedy,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,0.0,True
+shortage,milp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,True
+shortage,lp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,7.3277777777777775,0.0,True
+shortage,greedy,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,True
+stress,milp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,0.0,True
+stress,lp,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,11.93939393939394,0.0,True
+stress,greedy,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,0.0,True

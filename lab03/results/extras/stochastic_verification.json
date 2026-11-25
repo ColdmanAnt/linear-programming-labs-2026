@@ -1,0 +1,81 @@
+{
+  "penalty_sku_equivalent_per_short_unit": 0.23,
+  "two_stage_objective": 9.575,
+  "wait_and_see_objective": 7.422499999999967,
+  "mean_demand_model_objective": 7.0,
+  "mean_demand_policy_expected_objective": 9.76,
+  "value_of_stochastic_solution": 0.1850000000000005,
+  "expected_value_of_perfect_information": 2.1525000000000327,
+  "checks": {
+    "two_stage": {
+      "integrality_max_distance": 0.0,
+      "binary_bounds_max_violation": 0.0,
+      "nonnegative_flow_max_violation": 0.0,
+      "category_balance_max_error": 0.0,
+      "incompatible_allocation_max": 0.0,
+      "sku_capacity_max_excess": 0.0,
+      "per_category_shipments_max_excess": 0.0,
+      "activation_big_m_max_excess": 0.0,
+      "shortfall_max_excess": 0.0,
+      "objective_recomputed": 9.575,
+      "objective_abs_error": 0.0,
+      "passed": true
+    },
+    "expected_demand": {
+      "integrality_max_distance": 4.440892098500626e-16,
+      "binary_bounds_max_violation": 4.440892098500626e-16,
+      "nonnegative_flow_max_violation": 0.0,
+      "category_balance_max_error": 7.105427357601002e-15,
+      "incompatible_allocation_max": 0.0,
+      "sku_capacity_max_excess": 7.105427357601002e-15,
+      "per_category_shipments_max_excess": 0.0,
+      "activation_big_m_max_excess": 0.0,
+      "shortfall_max_excess": 0.0,
+      "objective_recomputed": 7.0,
+      "objective_abs_error": 0.0,
+      "passed": true
+    },
+    "only_low": {
+      "integrality_max_distance": 2.309263891220327e-15,
+      "binary_bounds_max_violation": 2.309263891220327e-15,
+      "nonnegative_flow_max_violation": 5.802765675374153e-15,
+      "category_balance_max_error": 4.263256414560601e-14,
+      "incompatible_allocation_max": 0.0,
+      "sku_capacity_max_excess": 7.105427357601002e-15,
+      "per_category_shipments_max_excess": 7.105427357601002e-15,
+      "activation_big_m_max_excess": 4.500103993147304e-14,
+      "shortfall_max_excess": 0.0,
+      "objective_recomputed": 5.689999999999996,
+      "objective_abs_error": 0.0,
+      "passed": true
+    },
+    "only_base": {
+      "integrality_max_distance": 1.4533828686002048e-15,
+      "binary_bounds_max_violation": 1.4533828686002048e-15,
+      "nonnegative_flow_max_violation": 3.05210402406043e-14,
+      "category_balance_max_error": 0.0,
+      "incompatible_allocation_max": 0.0,
+      "sku_capacity_max_excess": 0.0,
+      "per_category_shipments_max_excess": 3.197442310920451e-14,
+      "activation_big_m_max_excess": 1.4533828686002084e-15,
+      "shortfall_max_excess": 0.0,
+      "objective_recomputed": 6.999999999999998,
+      "objective_abs_error": 0.0,
+      "passed": true
+    },
+    "only_high": {
+      "integrality_max_distance": 1.2356782264077992e-13,
+      "binary_bounds_max_violation": 0.0,
+      "nonnegative_flow_max_violation": 6.501466032204917e-13,
+      "category_balance_max_error": 1.3038459201197838e-12,
+      "incompatible_allocation_max": 0.0,
+      "sku_capacity_max_excess": 5.009326287108706e-13,
+      "per_category_shipments_max_excess": 5.009326287108706e-13,
+      "activation_big_m_max_excess": 5.009326287108706e-13,
+      "shortfall_max_excess": 0.0,
+      "objective_recomputed": 9.999999999999876,
+      "objective_abs_error": 0.0,
+      "passed": true
+    }
+  }
+}
