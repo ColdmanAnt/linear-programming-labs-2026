@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.log whitespace=-blank-at-eol,-blank-at-eof
+*.png binary
+*.gif binary
