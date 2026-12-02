@@ -36,7 +36,7 @@ def run(data_path, out):
     out.mkdir(parents=True, exist_ok=True)
     base = require_optimal(solve(cutting.model(case.patterns, case.demand, case.stock), out / "base.log"))
     stock_duals = base.row_dual[len(case.demand):]
-    scarce = int(np.argmin(stock_duals))
+    scarce = int(np.argmin(np.round(stock_duals, 7)))
     shortage = case.stock.copy()
     shortage[scarce] *= 0.8
     stress = case.stock.copy()

@@ -65,10 +65,12 @@ def scaling(out):
         relaxed = require_optimal(solve(lp))
         evaluate(case, relaxed, phase, False)
         mip, phase = assortment.model(case, integer=True)
+        logged = solve(mip, out / f"scale_{size}.log", method="choose", time_limit=seconds)
+        if logged.x is not None:
+            evaluate(case, logged, phase, True)
         results = []
         for trial in range(trials):
-            log = out / f"scale_{size}.log" if trial == 0 else None
-            result = solve(mip, log, method="choose", time_limit=seconds)
+            result = solve(mip, method="choose", time_limit=seconds)
             if result.x is not None:
                 evaluate(case, result, phase, True)
             trial_rows.append({

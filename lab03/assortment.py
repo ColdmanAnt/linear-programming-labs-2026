@@ -82,6 +82,8 @@ def add_subset_cuts(lp, case, demand, activation):
             eligible = tuple(np.flatnonzero(possible > FEAS_TOL))
             ordered = np.sort(possible[list(eligible)])[::-1]
             required = np.sum(demand[list(group)])
+            if required <= FEAS_TOL:
+                continue
             minimum = int(np.searchsorted(np.cumsum(ordered) + FEAS_TOL, required) + 1)
             cuts[eligible] = max(cuts.get(eligible, 0), minimum)
     for eligible, minimum in cuts.items():

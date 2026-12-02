@@ -12,7 +12,10 @@ from lab02 import transport
 
 
 def display_value(value):
-    return "∞" if isinf(value) else f"{value:.2f}".rstrip("0").rstrip(".")
+    if isinf(value):
+        return "∞"
+    clean = 0.0 if abs(value) < 1e-9 else value
+    return f"{clean:.2f}".rstrip("0").rstrip(".")
 
 
 def draw_star(axis, title, center, leaves, flows, capacities):

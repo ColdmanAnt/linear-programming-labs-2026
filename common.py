@@ -149,7 +149,7 @@ def require_optimal(result):
 
 
 def maximum(values):
-    return float(np.max(values, initial=0.0))
+    return float(np.max(values, initial=0.0)) + 0.0
 
 
 def verify(violations, objective, reported):

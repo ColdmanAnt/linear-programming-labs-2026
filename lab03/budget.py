@@ -18,7 +18,7 @@ def solve_budget(case, limit):
     lp.row(dict.fromkeys(active, 1.0), upper=limit)
     first = require_optimal(solve(lp, method="choose", time_limit=10))
     # Minimize the number of positions among the plans with least unserved demand.
-    lp.row(dict.fromkeys(phase.shortfall, 1.0), lower=first.objective, upper=first.objective)
+    lp.row(dict.fromkeys(phase.shortfall, 1.0), upper=first.objective)
     for index, (_, lower, upper, integer) in enumerate(lp.columns):
         lp.columns[index] = (float(index in active), lower, upper, integer)
     best = require_optimal(solve(lp, method="choose", time_limit=10))
